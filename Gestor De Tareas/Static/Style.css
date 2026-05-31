@@ -1,0 +1,491 @@
+/* ===== VARIABLES (colores y temas) ===== */
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a56d4;
+    --secondary: #7209b7;
+    --success: #06d6a0;
+    --warning: #ffb703;
+    --danger: #ef476f;
+    --dark: #2b2d42;
+    --gray: #8d99ae;
+    --light: #edf2f4;
+    --white: #ffffff;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.15);
+    --border-radius: 16px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+}
+
+/* Efecto de fondo animado */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="10" cy="10" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="20" r="3" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="80" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="30" cy="50" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="70" r="2.5" fill="rgba(255,255,255,0.1)"/></svg>');
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    animation: slideUp 0.5s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== HEADER ===== */
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    padding: 40px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: '📋';
+    position: absolute;
+    font-size: 100px;
+    opacity: 0.1;
+    bottom: -20px;
+    right: -20px;
+    transform: rotate(-15deg);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+header p {
+    opacity: 0.9;
+    font-size: 1rem;
+    position: relative;
+}
+
+/* ===== FORMULARIO ===== */
+.formulario {
+    padding: 40px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.formulario h2 {
+    color: var(--dark);
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.formulario h2::before {
+    content: '';
+    width: 4px;
+    height: 24px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: 2px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    font-size: 15px;
+    font-family: inherit;
+    transition: var(--transition);
+    background: var(--white);
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.1);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+button {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+/* ===== LISTA DE TAREAS ===== */
+.lista-tareas {
+    padding: 40px;
+    background: var(--white);
+}
+
+.lista-tareas h2 {
+    color: var(--dark);
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Tarjetas de tareas */
+.tarea {
+    background: var(--white);
+    border: 1px solid #e9ecef;
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.tarea::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.tarea:hover::before {
+    transform: scaleY(1);
+}
+
+.tarea:hover {
+    transform: translateX(5px);
+    box-shadow: var(--shadow-hover);
+    border-color: transparent;
+}
+
+.tarea.completada {
+    background: linear-gradient(135deg, #f0f9f4 0%, #e8f5e9 100%);
+    opacity: 0.85;
+}
+
+.tarea.completada::before {
+    background: linear-gradient(135deg, var(--success), #05c46b);
+}
+
+.tarea.completada h3 {
+    text-decoration: line-through;
+    color: var(--success);
+}
+
+.info {
+    flex: 1;
+}
+
+.info h3 {
+    color: var(--dark);
+    margin-bottom: 8px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.info p {
+    color: var(--gray);
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.info small {
+    color: #adb5bd;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Botones de acción */
+.acciones {
+    display: flex;
+    gap: 10px;
+}
+
+.acciones a {
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: var(--transition);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-completar {
+    background: var(--success);
+    color: white;
+}
+
+.btn-completar:hover {
+    background: #05c46b;
+    transform: translateY(-2px);
+}
+
+.btn-editar {
+    background: var(--warning);
+    color: var(--dark);
+}
+
+.btn-editar:hover {
+    background: #f5b800;
+    transform: translateY(-2px);
+}
+
+.btn-eliminar {
+    background: var(--danger);
+    color: white;
+}
+
+.btn-eliminar:hover {
+    background: #e02b4f;
+    transform: translateY(-2px);
+}
+
+.btn-cancelar {
+    display: inline-block;
+    margin-top: 10px;
+    margin-left: 15px;
+    color: var(--gray);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.btn-cancelar:hover {
+    color: var(--danger);
+}
+
+/* Mensaje vacío */
+.vacio {
+    text-align: center;
+    padding: 60px 40px;
+    color: var(--gray);
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, #f8f9fa, #ffffff);
+    border-radius: 20px;
+}
+
+/* ===== ALERTAS (mensajes flash) ===== */
+.alert {
+    padding: 14px 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    text-align: center;
+    font-weight: 500;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.alert-success {
+    background: linear-gradient(135deg, #d4edda, #c8e6d9);
+    color: #155724;
+    border-left: 4px solid var(--success);
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, #f8d7da, #ffd6d9);
+    color: #721c24;
+    border-left: 4px solid var(--danger);
+}
+
+.alert-info {
+    background: linear-gradient(135deg, #d1ecf1, #cce5ff);
+    color: #0c5460;
+    border-left: 4px solid var(--primary);
+}
+
+/* ===== BOTÓN CERRAR SESIÓN ===== */
+.header-user {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px 0;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.user-welcome {
+    font-size: 1rem;
+    color: var(--dark);
+    font-weight: 500;
+}
+
+.user-welcome span {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.logout-btn {
+    background: var(--gray);
+    padding: 8px 20px;
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.logout-btn:hover {
+    background: var(--danger);
+    transform: translateY(-2px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .formulario, .lista-tareas {
+        padding: 25px;
+    }
+    
+    .tarea {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .acciones {
+        width: 100%;
+        justify-content: flex-end;
+    }
+    
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    button {
+        width: 100%;
+    }
+    
+    .header-user {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .acciones {
+        flex-wrap: wrap;
+    }
+    
+    .acciones a {
+        flex: 1;
+        text-align: center;
+        justify-content: center;
+    }
+}
+
+/* ===== SCROLLBAR PERSONALIZADA ===== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}

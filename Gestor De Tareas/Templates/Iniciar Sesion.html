@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="formulario">
+    <h2>🔐 Iniciar Sesión</h2>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+    
+    <form action="/login" method="POST">
+        <input type="email" name="email" placeholder="Correo electrónico" required>
+        <input type="password" name="password" placeholder="Contraseña" required>
+        <button type="submit">Ingresar</button>
+    </form>
+    <p style="margin-top: 15px; text-align: center;">
+        ¿No tienes cuenta? <a href="/registro">Regístrate</a>
+    </p>
+</div>
+{% endblock %}

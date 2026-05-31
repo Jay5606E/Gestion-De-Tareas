@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="formulario">
+    <h2>✏️ Editar Tarea</h2>
+    <form action="/actualizar/{{ tarea.id }}" method="POST">
+        <input type="text" name="titulo" value="{{ tarea.titulo }}" required>
+        <textarea name="descripcion" rows="3">{{ tarea.descripcion }}</textarea>
+        <button type="submit">Actualizar Tarea</button>
+        <a href="/" class="btn-cancelar">Cancelar</a>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Botón cerrar sesión -->
+<div style="text-align: right; margin-bottom: 20px;">
+    <span style="margin-right: 15px;">👋 Hola, {{ current_user.nombre }}</span>
+    <a href="/logout" class="btn-eliminar" style="background: #6c757d;">Cerrar Sesión</a>
+</div>
+
+<!-- Formulario para agregar tarea -->
+<div class="formulario">
+    <h2>➕ Nueva Tarea</h2>
+    <form action="/agregar" method="POST">
+        <input type="text" name="titulo" placeholder="Título de la tarea" required>
+        <textarea name="descripcion" placeholder="Descripción (opcional)" rows="3"></textarea>
+        <button type="submit">Guardar Tarea</button>
+    </form>
+</div>
+
+<!-- Lista de tareas -->
+<div class="lista-tareas">
+    <h2>📌 Mis Tareas</h2>
+    
+    {% if tareas %}
+        {% for tarea in tareas %}
+        <div class="tarea {% if tarea.estado == 'completada' %}completada{% endif %}">
+            <div class="info">
+                <h3>{{ tarea.titulo }}</h3>
+                <p>{{ tarea.descripcion }}</p>
+                <small>📅 {{ tarea.fecha_creacion }}</small>
+            </div>
+            <div class="acciones">
+                {% if tarea.estado != 'Completada' %}
+                    <a href="/completar/{{ tarea.id }}" class="btn-completar">✓ Completar</a>
+                {% endif %}
+                <a href="/editar/{{ tarea.id }}" class="btn-editar">✏ Editar</a>
+                <a href="/eliminar/{{ tarea.id }}" class="btn-eliminar" onclick="return confirm('¿Eliminar esta tarea?')">🗑 Eliminar</a>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="vacio">✨ No hay tareas aún. ¡Crea la primera!</p>
+    {% endif %}
+</div>
+
+{% endblock %}

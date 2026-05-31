@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="formulario">
+    <h2>📝 Crear Cuenta</h2>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+    
+    <form action="/registro" method="POST">
+        <input type="text" name="nombre" placeholder="Nombre completo" required>
+        <input type="email" name="email" placeholder="Correo electrónico" required>
+        <input type="password" name="password" placeholder="Contraseña" required>
+        <button type="submit">Registrarse</button>
+    </form>
+    <p style="margin-top: 15px; text-align: center;">
+        ¿Ya tienes cuenta? <a href="/Iniciar sesion">Inicia sesión</a>
+    </p>
+</div>
+{% endblock %}
